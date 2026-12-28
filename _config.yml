@@ -24,7 +24,6 @@ url: "" # the base hostname & protocol for your site, e.g. http://example.com
 
 header_pages:
   - about.md
-  - coaching/coaching.md
   - distributedsystems.md
   - reading.md
   - tags.md

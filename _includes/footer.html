@@ -1,0 +1,11 @@
+<footer class="ns-footer">
+  <div class="wrapper ns-footer-inner">
+    <span>© {{ site.time | date: "%Y" }} {{ site.author.name | default: site.title | escape }} · built with Jekyll</span>
+    <span class="ns-footer-links">
+      {%- for entry in site.minima.social_links -%}
+        <a rel="me" href="{{ entry.user_url }}" target="_blank">{{ entry.platform }}</a>
+      {%- endfor -%}
+      <a href="{{ site.feed.path | default: 'feed.xml' | relative_url }}">rss</a>
+    </span>
+  </div>
+</footer>

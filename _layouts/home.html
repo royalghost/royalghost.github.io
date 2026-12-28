@@ -1,0 +1,43 @@
+---
+layout: base
+---
+
+{%- assign is_front = false -%}
+{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign is_front = true -%}{%- endif -%}
+
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- endif -%}
+
+  {{ content }}
+
+  {%- assign posts = site.posts -%}
+  {%- if is_front -%}{%- assign posts = site.posts | slice: 0, 5 -%}{%- endif -%}
+
+  {%- if posts.size > 0 -%}
+  <section class="ns-section">
+    {%- if is_front -%}<h2 class="ns-label">## writing</h2>{%- endif -%}
+    <ul class="ns-post-list">
+      {%- for post in posts -%}
+      <li>
+        <a class="ns-post" href="{{ post.url | relative_url }}">
+          <span class="ns-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <span class="ns-post-body">
+            <span class="ns-post-title">{{ post.title | escape }}</span>
+            {%- if post.tags.size > 0 -%}
+            <span class="ns-post-tags">{% for tag in post.tags limit: 3 %}#{{ tag | downcase }} {% endfor %}</span>
+            {%- endif -%}
+          </span>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+    {%- if is_front and site.posts.size > 5 -%}
+      <a class="ns-more" href="{{ '/writing/' | relative_url }}">all writing →</a>
+    {%- endif -%}
+  </section>
+  {%- endif -%}
+
+  {%- if is_front -%}{%- include home-extras.html -%}{%- endif -%}
+</div>
