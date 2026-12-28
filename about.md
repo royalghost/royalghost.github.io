@@ -3,5 +3,4 @@ layout: page
 title: About
 permalink: /about/
 ---
-I am a Senior Engineer with a passion in software design, development and leading teams to solve ambiguous problem. I also love coffee, beer, sandwiches and tennis. I live with my wife and two kids in Toronto, Canada.
-
+Principal-level Software Engineer and Technical Architect with 17+ years of experience designing and building large-scale distributed systems, microservices architectures, and cloud-native platforms. Former Microsoft Senior Software Engineer with proven expertise in Azure, Kubernetes, and AI/ML integration. Track record of leading cross-functional engineering teams, driving technical strategy, and delivering enterprise-grade solutions processing billions of transactions. Deep experience in system architecture, API design, performance tuning, and engineering excellence across financial services, enterprise search, and platform engineering domains.
