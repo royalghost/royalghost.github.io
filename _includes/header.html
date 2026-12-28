@@ -1,0 +1,23 @@
+<header class="ns-header">
+  <div class="wrapper ns-header-inner">
+    {%- assign default_paths = site.pages | map: "path" -%}
+    {%- assign page_paths = site.header_pages | default: default_paths -%}
+    <a class="ns-title" rel="author" href="{{ "/" | relative_url }}">~/prabin</a>
+
+    <nav class="ns-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="ns-nav-trigger">
+      <label for="nav-trigger" class="ns-menu-button" aria-label="Menu">
+        <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </label>
+      <div class="ns-nav-links">
+        {%- for path in page_paths -%}
+          {%- assign my_page = site.pages | where: "path", path | first -%}
+          {%- if my_page.title -%}
+            {%- assign label = my_page.nav_title | default: my_page.title | downcase -%}
+            <a class="ns-nav-link{% if page.url == my_page.url %} is-current{% endif %}" href="{{ my_page.url | relative_url }}"{% if page.url == my_page.url %} aria-current="page"{% endif %}>{{ label | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,6 @@
+<div class="ns-social">
+  {%- for entry in site.minima.social_links -%}
+    <a class="ns-chip" rel="me" href="{{ entry.user_url }}" target="_blank">{{ entry.platform }}</a>
+  {%- endfor -%}
+  <a class="ns-chip" href="{{ site.feed.path | default: 'feed.xml' | relative_url }}">rss</a>
+</div>

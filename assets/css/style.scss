@@ -1,0 +1,33 @@
+---
+# Night Shift theme: overrides Minima's stylesheet.
+# Colour and font variables are set before the skin is imported so they win
+# over the skin's !default values.
+---
+
+$dm-text-color:            #d6d9de;
+$dm-background-color:      #0f1115;
+$dm-code-background-color: #161a21;
+$dm-brand-color:           #8b919c;
+$dm-brand-color-light:     #a3a9b4;
+$dm-brand-color-dark:      #22262e;
+$dm-site-title-color:      #8ab4ff;
+$dm-link-base-color:       #8ab4ff;
+$dm-link-visited-color:    #8ab4ff;
+$dm-link-hover-color:      #e8e8e6;
+$dm-border-color-01:       #22262e;
+$dm-border-color-02:       #2a2f38;
+$dm-border-color-03:       #8b919c;
+$dm-table-text-color:      #d6d9de;
+$dm-table-zebra-color:     #13161c;
+$dm-table-header-bg-color: #161a21;
+$dm-table-header-border:   #2a2f38;
+$dm-table-border-color:    #22262e;
+
+$base-font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$base-font-size:   17px;
+$base-line-height: 1.6;
+$content-width:    760px;
+
+@import
+  "minima/skins/{{ site.minima.skin | default: 'dark' }}",
+  "minima/initialize";

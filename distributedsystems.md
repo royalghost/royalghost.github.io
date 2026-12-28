@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Distributed Systems
+nav_title: systems
 permalink: /distributedsystems/
 ---
 

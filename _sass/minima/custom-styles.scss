@@ -1,0 +1,119 @@
+// Night Shift theme: layout and component styles on top of Minima.
+
+$ns-mono:   "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+$ns-bg:     #0f1115;
+$ns-raised: #161a21;
+$ns-text:   #d6d9de;
+$ns-strong: #e8e8e6;
+$ns-muted:  #8b919c;
+$ns-soft:   #a3a9b4;
+$ns-line:   #22262e;
+$ns-line-2: #2a2f38;
+$ns-accent: #8ab4ff;
+
+body { -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { color: $ns-strong; letter-spacing: -0.01em; }
+a { text-underline-offset: 3px; }
+a:hover { text-decoration: none; }
+.wrapper { max-width: $content-width; }
+.page-content { padding: 56px 0 72px; }
+code, pre, kbd { font-family: $ns-mono; }
+
+// Header
+.ns-header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding-top: 32px; padding-bottom: 8px; position: relative;
+}
+// Minima's .wrapper clearfix adds an ::after box that becomes a stray flex item.
+.ns-header-inner::after, .ns-footer-inner::after { display: none; }
+.ns-title { font-family: $ns-mono; font-size: 15px; color: $ns-accent; }
+.ns-title:hover { color: $ns-strong; }
+.ns-nav { font-family: $ns-mono; font-size: 14px; }
+.ns-nav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: flex-end; }
+.ns-nav-link { color: $ns-soft; }
+.ns-nav-link:hover, .ns-nav-link.is-current { color: $ns-strong; }
+.ns-nav-link.is-current::before { content: "> "; color: $ns-accent; }
+.ns-nav-trigger { position: absolute; opacity: 0; pointer-events: none; }
+.ns-menu-button { display: none; }
+
+@media (max-width: 640px) {
+  .ns-menu-button {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; color: $ns-soft; cursor: pointer;
+    border: 1px solid $ns-line-2; border-radius: 6px;
+  }
+  .ns-nav-links {
+    display: none; position: absolute; right: 15px; top: 84px; z-index: 10;
+    flex-direction: column; gap: 0; padding: 8px 0; min-width: 200px;
+    background: $ns-raised; border: 1px solid $ns-line-2; border-radius: 8px;
+  }
+  .ns-nav-link { padding: 10px 16px; }
+  .ns-nav-trigger:checked ~ .ns-nav-links { display: flex; }
+  .ns-nav-trigger:focus-visible + .ns-menu-button { outline: 2px solid $ns-accent; }
+}
+
+// Home
+.ns-hero { display: flex; flex-direction: column; gap: 16px; margin-bottom: 64px; }
+.ns-hero p { margin: 0; }
+.ns-kicker { font-family: $ns-mono; font-size: 14px; color: $ns-soft; }
+.ns-name { margin: 0; font-size: 44px; line-height: 1.15; font-weight: 600; }
+.ns-intro { font-size: 19px; color: #c4c8cf; max-width: 620px; }
+.ns-social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.ns-chip {
+  font-family: $ns-mono; font-size: 13px; color: $ns-strong;
+  padding: 10px 14px; border: 1px solid $ns-line-2; border-radius: 6px;
+}
+.ns-chip:hover { border-color: $ns-accent; color: $ns-accent; }
+
+.ns-section { margin-bottom: 64px; }
+.ns-label { font-family: $ns-mono; font-size: 13px; font-weight: 500; color: $ns-accent; margin: 0 0 12px; letter-spacing: 0; }
+.ns-post-list { list-style: none; margin: 0; }
+.ns-post {
+  display: flex; gap: 24px; align-items: baseline;
+  padding: 14px 12px; margin: 0 -12px; border-radius: 6px; color: $ns-strong;
+}
+.ns-post:hover { background: $ns-raised; color: $ns-strong; }
+.ns-post:hover .ns-post-title { color: $ns-accent; }
+.ns-post-date { flex: 0 0 92px; font-family: $ns-mono; font-size: 13px; color: $ns-muted; }
+.ns-post-body { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.ns-post-title { font-size: 17px; line-height: 1.45; font-weight: 500; }
+.ns-post-tags { font-family: $ns-mono; font-size: 12px; color: $ns-muted; }
+.ns-more { display: inline-block; margin-top: 12px; font-family: $ns-mono; font-size: 14px; }
+.ns-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+.ns-link-list { list-style: none; margin: 0; }
+.ns-link-list li { margin-bottom: 10px; }
+.ns-link-list a { color: $ns-strong; }
+.ns-link-list a:hover { color: $ns-accent; }
+
+@media (max-width: 520px) {
+  .ns-post { flex-direction: column; gap: 4px; }
+  .ns-post-date { flex: none; }
+  .ns-name { font-size: 36px; }
+}
+
+// Pages and posts
+.page-heading, .post-title { font-size: 36px; line-height: 1.2; font-weight: 600; margin-bottom: 24px; }
+.post-header { margin-bottom: 40px; text-align: left; padding-bottom: 24px; border-bottom: 1px solid $ns-line; }
+.post-header .post-title { margin-bottom: 12px; }
+.post-content h1 { font-size: 30px; font-weight: 600; line-height: 1.25; margin-top: 56px; }
+.home > .ns-section:last-child { margin-bottom: 0; }
+.post-meta { font-family: $ns-mono; font-size: 13px; color: $ns-muted; }
+.post-content { font-size: 17px; }
+.post-content h2 { font-size: 26px; margin-top: 48px; }
+.post-content h3 { font-size: 21px; margin-top: 36px; }
+.post-content img { border-radius: 8px; border: 1px solid $ns-line; }
+.post-content blockquote { border-left: 2px solid $ns-accent; color: $ns-soft; font-style: normal; }
+.post-content a, .page-content p a { text-decoration: underline; text-decoration-color: rgba(138, 180, 255, 0.4); }
+.post-content a:hover, .page-content p a:hover { text-decoration-color: $ns-accent; }
+pre, code { background: $ns-raised; border: 1px solid $ns-line; border-radius: 6px; }
+pre { padding: 14px 16px; }
+table { border-radius: 6px; overflow: hidden; }
+
+// Footer
+.ns-footer { border-top: 1px solid $ns-line; padding: 24px 0 40px; font-family: $ns-mono; font-size: 13px; color: $ns-muted; }
+.ns-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.ns-footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.ns-footer-links a { color: $ns-soft; }
+.ns-footer-links a:hover { color: $ns-accent; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
