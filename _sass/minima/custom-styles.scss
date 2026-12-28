@@ -117,3 +117,8 @@ table { border-radius: 6px; overflow: hidden; }
 .ns-footer-links a:hover { color: $ns-accent; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+// AI experience rows (not links)
+.ns-static:hover { background: transparent; }
+.ns-static:hover .ns-post-title { color: $ns-strong; }
+.ns-post-desc { font-size: 15px; line-height: 1.55; color: $ns-soft; }

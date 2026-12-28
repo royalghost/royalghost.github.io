@@ -12,6 +12,8 @@ layout: base
 
   {{ content }}
 
+  {%- if is_front -%}{%- include home-ai.html -%}{%- endif -%}
+
   {%- assign posts = site.posts -%}
   {%- if is_front -%}{%- assign posts = site.posts | slice: 0, 5 -%}{%- endif -%}
 
